@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude講座 入門編 ｜ 無料オンラインセミナー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy-0:#070a1c;
+    --navy-1:#0b0f28;
+    --navy-2:#10163a;
+    --navy-card:#141b3e;
+    --purple-1:#241452;
+    --purple-2:#3a1d6e;
+    --ink:#eef1ff;
+    --ink-soft:#b9c0e0;
+    --ink-dim:#8a92bd;
+    --cyan:#5fd0ff;
+    --blue:#6b8cff;
+    --orange-1:#ff8a3d;
+    --orange-2:#ff6a2c;
+    --line:rgba(120,140,220,0.16);
+    --maxw:520px;
+    --font-jp:'Noto Sans JP',sans-serif;
+    --font-disp:'Zen Kaku Gothic New',sans-serif;
+    --font-en:'Space Grotesk',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-jp);
+    background:var(--navy-0);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;position:relative;}
+  img{display:block;max-width:100%;}
+
+  /* ===== shared ===== */
+  section{position:relative;padding:64px 22px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-en);font-weight:600;font-size:12px;letter-spacing:.18em;
+    color:var(--cyan);text-transform:uppercase;
+    padding:7px 14px;border:1px solid rgba(95,208,255,.32);border-radius:99px;
+    background:rgba(95,208,255,.06);
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s ease-in-out infinite;}
+  .eyebrow--hero{font-family:var(--font-jp);font-weight:700;font-size:14px;letter-spacing:.04em;color:#fff;text-transform:none;padding:11px 22px;border:1px solid rgba(95,140,255,.55);background:linear-gradient(135deg,rgba(95,140,255,.20),rgba(120,90,255,.12));box-shadow:0 0 26px rgba(95,140,255,.28),inset 0 0 16px rgba(95,140,255,.14);}
+  .eyebrow--hero .dot{width:8px;height:8px;background:var(--blue);box-shadow:0 0 12px var(--blue);}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+  .sec-head{margin-bottom:30px;}
+  .sec-jp{
+    font-family:var(--font-disp);font-weight:900;
+    font-size:clamp(25px,7.4vw,32px);line-height:1.35;letter-spacing:.01em;
+    margin-top:16px;text-wrap:balance;
+  }
+  .sec-en{font-family:var(--font-en);font-weight:600;font-size:11px;letter-spacing:.32em;color:var(--ink-dim);text-transform:uppercase;margin-top:14px;}
+
+  /* ===== HERO (image top + real CTA below) ===== */
+  .hero{padding:0;position:relative;display:block;overflow:hidden;
+    background:linear-gradient(180deg,#060a2d 0%,#0e0a30 100%);}
+  .hero-img{display:block;width:100%;height:auto;margin-bottom:-1px;}
+  .hero-cta-block{padding:24px 22px 32px;}
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(120% 90% at 50% 18%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 18%,#000 30%,transparent 78%);
+    opacity:.55;
+  }
+  .circuit{position:absolute;inset:0;opacity:.5;mix-blend-mode:screen;}
+  .glow-line{position:absolute;height:1px;left:0;right:0;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.35;filter:blur(.3px);}
+  .gl1{top:21%;animation:slide 7s linear infinite;}
+  .gl2{top:64%;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:slide 9s linear infinite reverse;opacity:.28;}
+  @keyframes slide{0%{transform:translateX(-12%);}100%{transform:translateX(12%);}}
+
+  .hero-inner{position:relative;z-index:3;padding:26px 22px 0;display:flex;flex-direction:column;flex:1;}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;}
+  .brandmark{display:flex;align-items:center;gap:9px;font-family:var(--font-en);font-weight:700;font-size:13px;letter-spacing:.01em;color:var(--ink);white-space:nowrap;}
+  .brandmark .spark{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--orange-1),var(--orange-2));display:grid;place-items:center;font-size:13px;box-shadow:0 4px 16px rgba(255,106,44,.5);}
+  .live-pill{font-family:var(--font-en);font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--ink-soft);border:1px solid var(--line);border-radius:99px;padding:5px 11px;}
+
+  .hero-copy{margin-top:38px;}
+  .hero-q{
+    font-family:var(--font-disp);text-wrap:balance;
+  }
+  .hero-q .small{display:block;color:var(--ink-soft);font-weight:500;font-size:clamp(16px,4.8vw,20px);line-height:1.5;padding-bottom:14px;margin-bottom:15px;border-bottom:1px solid var(--line);}
+  .hero-q .q-main{display:inline-block;position:relative;color:#fff;font-weight:700;font-size:clamp(21px,6.4vw,28px);line-height:1.4;}
+  .hero-q .q-main::after{content:"";position:absolute;left:2%;right:2%;bottom:-7px;height:2px;background:linear-gradient(90deg,transparent,var(--orange-1) 30%,var(--orange-2) 70%,transparent);box-shadow:0 0 16px rgba(255,138,61,.7);border-radius:2px;}
+  .hero-q .hl{background:linear-gradient(135deg,var(--orange-1),#ffb06a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;}
+
+  .hero-title{margin-top:22px;}
+  .hero-title .kicker{font-family:var(--font-en);font-weight:600;font-size:12px;letter-spacing:.34em;color:var(--cyan);text-transform:uppercase;}
+  .hero-title h1{
+    font-family:var(--font-disp);font-weight:900;line-height:1.08;letter-spacing:.005em;margin-top:10px;
+    font-size:clamp(46px,15vw,68px);
+    background:linear-gradient(180deg,#ffffff 30%,#cdd6ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 42px rgba(150,170,255,.5),0 8px 30px rgba(0,0,0,.45);
+  }
+  .hero-title .sub{display:inline-block;margin-top:14px;font-family:var(--font-disp);font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:9px 20px;border-radius:99px;box-shadow:inset 0 0 18px rgba(95,140,255,.1);}
+  .hero-title .sub .sub-hl{color:var(--cyan);font-weight:900;}
+
+  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;}
+  .meta-chip{display:flex;align-items:flex-start;gap:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:14px 15px;backdrop-filter:blur(6px);}
+  .meta-chip .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex-shrink:0;}
+  .meta-chip .ico.cal{background:rgba(95,208,255,.14);color:var(--cyan);}
+  .meta-chip .ico.free{background:linear-gradient(135deg,var(--orange-1),var(--orange-2));color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(255,106,44,.4);}
+  .meta-chip .lbl{font-size:10px;letter-spacing:.18em;color:var(--ink-dim);font-family:var(--font-en);font-weight:600;}
+  .meta-chip .val{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4;margin-top:3px;}
+  .meta-chip .val.big{font-size:16px;}
+  .meta-chip .val .free-hl{white-space:nowrap;background:linear-gradient(135deg,var(--orange-1),#ffb06a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;}
+
+  .hero-cta{margin-top:26px;position:relative;z-index:5;}
+
+  /* character */
+  .hero-spacer{flex:1;min-height:28px;}
+  .scroll-hint{margin:0 auto;padding-bottom:20px;z-index:4;font-family:var(--font-en);font-size:9px;letter-spacing:.3em;color:var(--ink-dim);display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .scroll-hint .bar{width:1px;height:24px;background:linear-gradient(var(--cyan),transparent);}
+
+  /* ===== CTA button ===== */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    font-family:var(--font-disp);font-weight:900;font-size:18px;letter-spacing:.04em;color:#fff;text-decoration:none;
+    background:linear-gradient(135deg,var(--orange-1),var(--orange-2));
+    padding:18px 24px;border-radius:16px;
+    box-shadow:0 12px 30px rgba(255,106,44,.42),inset 0 1px 0 rgba(255,255,255,.35);
+    position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sheen 3.4s ease-in-out infinite;}
+  @keyframes sheen{0%{left:-60%;}45%,100%{left:140%;}}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,106,44,.55),inset 0 1px 0 rgba(255,255,255,.35);}
+  .btn:active{transform:translateY(0);}
+  .btn .arrow{font-family:var(--font-en);font-weight:700;}
+  .btn-note{text-align:center;font-size:12px;color:var(--ink-dim);margin-top:12px;letter-spacing:.04em;}
+
+  /* periodic attention wiggle (wrapper so .btn hover/active still work) */
+  .cta-pulse{display:block;animation:ctaWiggle 2.2s ease-in-out infinite;transform-origin:center;will-change:transform;}
+  @keyframes ctaWiggle{
+    0%,70%,100%{transform:translate3d(0,0,0) rotate(0);}
+    72%{transform:translate3d(-3px,0,0) rotate(-1.4deg);}
+    75%{transform:translate3d(3px,0,0) rotate(1.4deg);}
+    78%{transform:translate3d(-3px,0,0) rotate(-1.4deg);}
+    81%{transform:translate3d(3px,0,0) rotate(1.1deg);}
+    84%{transform:translate3d(-2px,0,0) rotate(-.7deg);}
+    87%{transform:translate3d(1px,0,0) rotate(.4deg);}
+    90%{transform:translate3d(0,0,0) rotate(0);}
+  }
+
+  /* ===== body sections backdrop ===== */
+  .body-bg{background:var(--navy-1);position:relative;}
+  .body-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.25;pointer-events:none;
+    mask-image:linear-gradient(#000,transparent 40%);-webkit-mask-image:linear-gradient(#000,transparent 40%);}
+
+  /* ===== おすすめ list ===== */
+  .reco-list{display:flex;flex-direction:column;gap:12px;}
+  .reco{
+    display:flex;align-items:center;gap:14px;
+    background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;
+  }
+  .reco::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),var(--blue));}
+  .reco .chk{width:30px;height:30px;flex-shrink:0;border-radius:9px;background:rgba(95,208,255,.13);display:grid;place-items:center;}
+  .reco .chk svg{width:16px;height:16px;stroke:var(--cyan);}
+  .reco p{font-size:15px;font-weight:500;color:var(--ink);line-height:1.55;}
+  .reco p b{color:#fff;font-weight:700;}
+
+  /* ===== 当日の内容 ===== */
+  .content-list{display:flex;flex-direction:column;gap:14px;}
+  .citem{
+    display:flex;gap:15px;align-items:flex-start;
+    background:var(--navy-card);border:1px solid var(--line);border-radius:18px;padding:20px;
+    position:relative;
+  }
+  .citem .num{font-family:var(--font-en);font-weight:700;font-size:12px;color:var(--ink-dim);position:absolute;top:16px;right:18px;letter-spacing:.1em;}
+  .citem .badge{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,var(--orange-1),var(--orange-2));display:grid;place-items:center;box-shadow:0 6px 16px rgba(255,106,44,.35);}
+  .citem .badge svg{width:20px;height:20px;stroke:#fff;}
+  .citem .ctxt h3{font-family:var(--font-disp);font-weight:700;font-size:16px;line-height:1.5;color:#fff;padding-right:28px;}
+  .citem .ctxt p{font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.65;}
+
+  /* ===== 講師 ===== */
+  .lecturer-wrap{background:var(--navy-2);}
+  .lect-card{
+    background:
+      radial-gradient(80% 60% at 80% 0%, rgba(120,90,255,.22), transparent 60%),
+      linear-gradient(160deg,#16193e,#101331);
+    border:1px solid var(--line);border-radius:24px;padding:28px 24px;position:relative;overflow:hidden;
+  }
+  .lect-card .corner{position:absolute;width:42px;height:42px;border-color:rgba(95,208,255,.4);}
+  .lect-card .c-tl{top:14px;left:14px;border-top:2px solid;border-left:2px solid;border-radius:6px 0 0 0;}
+  .lect-card .c-br{bottom:14px;right:14px;border-bottom:2px solid;border-right:2px solid;border-radius:0 0 6px 0;}
+  .lect-figure{display:flex;align-items:center;gap:18px;}
+  .lect-portrait{width:108px;height:108px;flex-shrink:0;border-radius:20px;position:relative;background:radial-gradient(circle at 50% 35%,rgba(120,110,255,.4),transparent 70%);}
+  .lect-portrait img{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:122%;max-width:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));}
+  .lect-name{font-family:var(--font-disp);font-weight:900;font-size:24px;color:#fff;line-height:1.2;}
+  .lect-role{font-size:13px;color:var(--cyan);font-weight:700;margin-top:6px;letter-spacing:.02em;}
+  .lect-stats{display:flex;gap:10px;margin-top:22px;}
+  .lstat{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center;}
+  .lstat .n{font-family:var(--font-en);font-weight:700;font-size:26px;background:linear-gradient(135deg,var(--orange-1),#ffb06a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;}
+  .lstat .n .u{font-size:13px;}
+  .lstat .t{font-size:11px;color:var(--ink-dim);margin-top:7px;letter-spacing:.04em;}
+  .lect-bio{margin-top:22px;font-size:14px;color:var(--ink-soft);line-height:1.85;}
+  .lect-bio b{color:#fff;font-weight:700;}
+
+  /* ===== final CTA ===== */
+  .final{
+    text-align:center;
+    background:
+      radial-gradient(100% 80% at 50% 0%, rgba(120,90,255,.28), transparent 60%),
+      linear-gradient(180deg,#0e1138,#241253 70%,#33165e);
+    overflow:hidden;
+  }
+  .final::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.35;mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent 75%);}
+  .final .inner{position:relative;z-index:2;}
+  .final h2{font-family:var(--font-disp);font-weight:900;font-size:clamp(26px,7.8vw,34px);line-height:1.4;color:#fff;text-wrap:balance;}
+  .final p{font-size:15px;color:var(--ink-soft);margin-top:16px;line-height:1.85;text-wrap:pretty;}
+  .final .price-tag{display:inline-flex;align-items:baseline;gap:8px;margin:26px 0 8px;}
+  .final .price-tag .free{font-family:var(--font-disp);font-weight:900;font-size:44px;background:linear-gradient(135deg,var(--orange-1),#ffb06a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .final .price-tag .yen{font-size:15px;color:var(--ink-dim);}
+  .final .cta-box{margin-top:24px;max-width:380px;margin-left:auto;margin-right:auto;}
+
+  footer{background:var(--navy-0);padding:30px 22px 40px;text-align:center;}
+  footer .fbrand{font-family:var(--font-en);font-weight:700;font-size:13px;color:var(--ink-soft);letter-spacing:.04em;}
+  footer small{display:block;color:var(--ink-dim);font-size:11px;margin-top:10px;letter-spacing:.04em;}
+
+  /* ===== sticky CTA ===== */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(7,10,28,0),rgba(7,10,28,.92) 35%);
+    display:flex;justify-content:center;
+    transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    pointer-events:none;
+  }
+  .sticky-cta.show{transform:translateY(0);pointer-events:auto;}
+  .sticky-cta .cta-pulse{width:100%;max-width:var(--maxw);}
+  .sticky-cta .btn{font-size:16px;padding:15px 24px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .char,.btn::after,.gl1,.gl2,.cta-pulse{animation:none;}
+  }
+
+  @media(min-width:540px){
+    section{padding:80px 32px;}
+    .hero-inner{padding:32px 32px 0;}
+  }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#070a1c">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0e1138"/>
+        <stop offset="1" stop-color="#33165e"/>
+      </linearGradient>
+      <linearGradient id="tb" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff8a3d"/>
+        <stop offset="1" stop-color="#ff6a2c"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#tg)"/>
+    <text x="600" y="360" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="150" fill="#ffffff">Claude</text>
+    <text x="600" y="470" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="64" fill="#cdd6ff">講座 入門編</text>
+    <rect x="380" y="560" width="440" height="92" rx="20" fill="url(#tb)"/>
+    <text x="600" y="620" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="44" fill="#ffffff">無料で申し込む</text>
+  </svg>
+</template>
+<div class="wrap">
+
+  <!-- ============ HERO (image top + real clickable CTA) ============ -->
+  <section class="hero" data-screen-label="Hero">
+    <img class="hero-img" src="assets/hero3.png" alt="Claude講座 入門編 ｜ 無料オンラインセミナー　6/13(土)・6/14(日) 各11:00〜　参加費無料" />
+    <div class="hero-cta-block">
+      <span class="cta-pulse"><a class="btn" href="https://lwclutd1.autosns.app/cp/Rm9FjK10xS?uid=[[uid]]">無料で申し込む <span class="arrow">→</span></a></span>
+      <p class="btn-note">所要時間1分 ／ かんたん登録</p>
+    </div>
+  </section>
+
+  <!-- ============ こんな人におすすめ ============ -->
+  <section class="body-bg" data-screen-label="おすすめ">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot"></span>FOR YOU</div>
+      <h2 class="sec-jp">こんな人に<br />おすすめです</h2>
+    </div>
+    <div class="reco-list">
+      <div class="reco reveal">
+        <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p><b>ChatGPT・Gemini</b>は使ったことがある</p>
+      </div>
+      <div class="reco reveal">
+        <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p><b>Claudeが気になってる</b>けど、まだ触っていない</p>
+      </div>
+      <div class="reco reveal">
+        <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p>新しいAIに、<b>少し気後れしている</b></p>
+      </div>
+      <div class="reco reveal">
+        <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <p>AIの<b>今の実力と可能性</b>を、ちゃんと知りたい</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 当日の内容 ============ -->
+  <section data-screen-label="当日の内容">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot"></span>PROGRAM</div>
+      <h2 class="sec-jp">当日の内容</h2>
+      <p class="sec-en">What you'll learn</p>
+    </div>
+    <div class="content-list">
+      <div class="citem reveal">
+        <span class="num">01</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctxt">
+          <h3>2026年最新！主要AIの違いを正直比較</h3>
+          <p>ChatGPT・Gemini・Claude — それぞれの得意/不得意を、忖度なしで。</p>
+        </div>
+      </div>
+      <div class="citem reveal">
+        <span class="num">02</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctxt">
+          <h3>参加者リクエストのライブ制作デモ</h3>
+          <p>その場のお題をClaudeで形に。リアルタイムの実力をその目で。</p>
+        </div>
+      </div>
+      <div class="citem reveal">
+        <span class="num">03</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctxt">
+          <h3>AI講師のリアル活用事例・自動化の裏側を公開</h3>
+          <p>現場で本当に動いている仕組みと、効率化のリアルをまるごと。</p>
+        </div>
+      </div>
+      <div class="citem reveal">
+        <span class="num">04</span>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="ctxt">
+          <h3>Claude Code・Cowork・Designの最先端もチラ見せ</h3>
+          <p>「ここまでできるの？」を体感する、一歩先のAI活用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 講師 ============ -->
+  <section class="lecturer-wrap" data-screen-label="講師">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="dot"></span>LECTURER</div>
+      <h2 class="sec-jp">講師紹介</h2>
+    </div>
+    <div class="lect-card reveal">
+      <span class="corner c-tl"></span>
+      <span class="corner c-br"></span>
+      <div class="lect-figure">
+        <div class="lect-portrait"><img src="assets/akira.png" alt="工藤晶" /></div>
+        <div>
+          <div class="lect-name">工藤 晶</div>
+          <div class="lect-role">AI講師 ／ 自動化プロデューサー</div>
+        </div>
+      </div>
+      <div class="lect-stats">
+        <div class="lstat"><div class="n">1,400<span class="u">名+</span></div><div class="t">受講者数</div></div>
+        <div class="lstat"><div class="n">100<span class="u">名+</span></div><div class="t">コンサル指導</div></div>
+        <div class="lstat"><div class="n">3<span class="u">年+</span></div><div class="t">AI実践歴</div></div>
+      </div>
+      <p class="lect-bio">
+        受講者<b>1,400名以上</b>、コンサル指導<b>100名以上</b>。<br />
+        3年以上AIを使い続けてきた、<b>現場のリアル</b>をお届けします。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ final CTA ============ -->
+  <section class="final" data-screen-label="最下部CTA">
+    <div class="inner">
+      <div class="eyebrow"><span class="dot"></span>JOIN NOW</div>
+      <h2 style="margin-top:18px;">参加費は無料です。<br />気になったら、<br />まず来てみてください。</h2>
+      <div class="price-tag">
+        <span class="free">¥0</span><span class="yen">参加費 無料</span>
+      </div>
+      <p>難しい準備はいりません。<br />Claudeの“いま”を、一緒にのぞいてみましょう。</p>
+      <div class="cta-box">
+        <span class="cta-pulse"><a class="btn" href="https://lwclutd1.autosns.app/cp/Rm9FjK10xS?uid=[[uid]]">無料で申し込む <span class="arrow">→</span></a></span>
+        <p class="btn-note">6/13(土)・6/14(日) 各11:00〜 ／ オンライン開催</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fbrand">CLAUDE 講座 入門編</div>
+    <small>© 2026 工藤晶 AI Seminar. All rights reserved.</small>
+  </footer>
+
+</div>
+
+<!-- sticky mobile CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <span class="cta-pulse"><a class="btn" href="https://lwclutd1.autosns.app/cp/Rm9FjK10xS?uid=[[uid]]">無料で申し込む <span class="arrow">→</span></a></span>
+</div>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // sticky CTA: show after hero, hide again once the final CTA section is in view
+  const hero = document.querySelector('.hero');
+  const finalSec = document.querySelector('.final');
+  const sticky = document.getElementById('stickyCta');
+  let pastHero = false, atFinal = false;
+  function syncSticky(){ sticky.classList.toggle('show', pastHero && !atFinal); }
+  new IntersectionObserver((es)=>{ es.forEach(e=>{ pastHero = !e.isIntersecting; syncSticky(); }); },{threshold:0.05}).observe(hero);
+  new IntersectionObserver((es)=>{ es.forEach(e=>{ atFinal = e.isIntersecting; syncSticky(); }); },{threshold:0.18}).observe(finalSec);
+</script>
+</body>
+</html>
